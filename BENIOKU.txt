@@ -1,0 +1,18 @@
+ÇEKİLİŞ MASASI — Yayınlama notları
+
+Klasör yapısı
+  index.html      Ana sayfa
+  css/style.css   Tüm görünüm
+  js/app.js       Tüm çalışma mantığı (sohbet bağlantısı, çark, çekiliş)
+  favicon.svg     Sekme simgesi
+
+Nasıl yayınlanır
+  Klasörün İÇİNDEKİ her şeyi sunucunun kök dizinine (ya da bir alt klasöre) yükleyin.
+  Sunucu tarafı kod gerekmez; statik dosya barındıran her yer çalışır:
+  Netlify (klasörü sürükle-bırak), Vercel, GitHub Pages, Cloudflare Pages veya kendi hostinginiz.
+
+Önemli
+  - Sayfa HTTPS üzerinden yayınlanmalı (Twitch/Kick sohbet bağlantıları güvenli bağlantı ister).
+  - Dosyayı bilgisayarda çift tıklayarak açmak yerine bir sunucudan açın; yerelde denemek için
+    klasörde "python -m http.server" çalıştırıp http://localhost:8000 adresine gidin.
+  - Ayarlar her ziyaretçinin kendi tarayıcısında saklanır; sunucuya veri gitmez.
