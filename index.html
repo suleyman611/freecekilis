@@ -758,6 +758,96 @@ body.chat-modal-open{overflow:hidden}
   }
 }
 
+
+/* Minimize state is exclusive: it must never retain expanded/fullscreen geometry. */
+.chat-workspace.is-minimized{
+  position:fixed!important;
+  inset:auto 18px 18px auto!important;
+  z-index:10002!important;
+  display:block!important;
+  width:min(430px,calc(100vw - 36px))!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  padding:8px!important;
+  margin:0!important;
+  border:1px solid #526887!important;
+  border-radius:13px!important;
+  background:#111e33!important;
+  box-shadow:0 14px 50px #000b!important;
+}
+.chat-workspace.is-minimized .chat-toolbar{
+  position:static!important;
+  display:flex!important;
+  margin:0!important;
+  padding:7px 9px!important;
+}
+.chat-workspace.is-minimized .chat-content{display:none!important}
+.chat-workspace.is-minimized #chatMinimize{display:none!important}
+.chat-workspace.is-minimized #chatRestore{display:inline-flex!important}
+
+
+/* Küçültülmüş sohbet: yalnızca analiz tablosunu sakla, mesaj akışını küçük pencerede göster. */
+.chat-workspace.is-minimized{
+  position:fixed!important;
+  inset:auto 18px 18px auto!important;
+  z-index:10002!important;
+  display:flex!important;
+  flex-direction:column!important;
+  width:min(520px,calc(100vw - 36px))!important;
+  height:min(300px,42vh)!important;
+  min-height:190px!important;
+  max-height:42vh!important;
+  overflow:hidden!important;
+  padding:8px!important;
+  margin:0!important;
+  border:1px solid #526887!important;
+  border-radius:13px!important;
+  background:#111e33!important;
+  box-shadow:0 14px 50px #000b!important;
+}
+.chat-workspace.is-minimized .chat-toolbar{
+  position:static!important;
+  flex:0 0 auto!important;
+  display:flex!important;
+  margin:0 0 6px!important;
+  padding:6px 8px!important;
+}
+.chat-workspace.is-minimized .chat-content{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  gap:5px!important;
+}
+.chat-workspace.is-minimized .chat-content > .hint,
+.chat-workspace.is-minimized .spam-panel{
+  display:none!important;
+}
+.chat-workspace.is-minimized .chat-content .feed{
+  display:block!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  height:auto!important;
+  overflow-y:auto!important;
+  padding:7px!important;
+  border-radius:8px;
+}
+.chat-workspace.is-minimized #chatMinimize{display:none!important}
+.chat-workspace.is-minimized #chatRestore{display:inline-flex!important}
+@media(max-width:600px){
+ .chat-workspace.is-minimized{
+   inset:auto 8px 8px 8px!important;
+   width:auto!important;
+   height:34vh!important;
+   min-height:160px!important;
+   max-height:34vh!important;
+ }
+}
+
 </style>
 </head>
 <body>
@@ -948,7 +1038,7 @@ body.chat-modal-open{overflow:hidden}
             </div>
             <div class="spam-table-wrap">
               <table class="spam-table">
-                <thead><tr><th>Kullanıcı</th><th>Mesaj</th><th>Tekrar</th><th>Emoji / emote</th><th>/ dk</th><th>Son mesaj</th></tr></thead>
+                <thead><tr><th>Kullanıcı</th><th>Mesaj</th><th>Tekrar</th><th>Emoji / emote</th><th>Hız</th><th>Son mesaj</th></tr></thead>
                 <tbody id="spamRows"><tr><td colspan="6" class="spam-empty">Sohbet mesajları geldikçe burada listelenir.</td></tr></tbody>
               </table>
             </div>
@@ -1299,15 +1389,17 @@ $('#chatFullscreen')?.addEventListener('click',async()=>{
   updateChatControls();
 });
 $('#chatMinimize')?.addEventListener('click',()=>{
-  chatPane.classList.remove('is-fullscreen');
+  // Minimize must leave the full-screen/expanded layout entirely, not merely hide its contents.
+  chatPane.classList.remove('is-fullscreen','is-expanded');
   if(document.fullscreenElement===chatPane&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
   chatPane.classList.add('is-minimized');
   updateChatControls();
 });
 $('#chatRestore')?.addEventListener('click',()=>{
-  chatPane.classList.remove('is-minimized');
+  chatPane.classList.remove('is-minimized','is-fullscreen');
   chatPane.classList.add('is-expanded');
   updateChatControls();
+  requestAnimationFrame(()=>{$('#feed').scrollTop=$('#feed').scrollHeight});
 });
 document.addEventListener('fullscreenchange',()=>{
   if(!document.fullscreenElement)chatPane.classList.remove('is-fullscreen');
