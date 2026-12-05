@@ -1336,7 +1336,8 @@ function openChatHistory(){
 function openUserChatHistory(userKey,userName){
   chatHistoryFilterUser=userKey;
   chatHistoryFilterLabel=userName;
-  chatHistoryWindowSec=spamWindowSec;
+  // Kullanıcının tüm kayıtlı geçmişini göster; canlı sayaç penceresi geçmişi daraltmasın.
+  chatHistoryWindowSec=Number.MAX_SAFE_INTEGER;
   $('#chatHistorySearch').value='';
   $('#chatHistoryModal').hidden=false;
   renderChatHistory();
@@ -1706,7 +1707,10 @@ function kickMessage(ev,ctx){
     }
   });
   const login=d.sender.slug||d.sender.username;
-  handleChat({id:d.id,platform:'kick',login,name:d.sender.username||login,text:String(d.content||''),emotes:d.emotes||'',roles:Array.from(roles),months,broadcaster:bc});
+  let content=d.content??d.text??d.message??'';
+  if(Array.isArray(content))content=content.map(x=>typeof x==='string'?x:(x?.text??x?.content??x?.name??'')).join('');
+  else if(content&&typeof content==='object')content=String(content.text??content.content??content.message??'');
+  handleChat({id:d.id||d.message_id,platform:'kick',login,name:d.sender.username||login,text:String(content??''),emotes:d.emotes||'',roles:Array.from(roles),months,broadcaster:bc});
 }
 
 /* ---------- bağlantı yönetimi ---------- */
@@ -2145,7 +2149,10 @@ function renderWinners(){
   }).join('');
 }
 function chatTextHtml(text,emotes,platform){
-  text=String(text||'');
+  // Bazı platform olaylarında içerik dizi/nesne olarak gelebilir; metni kaybetme.
+  if(Array.isArray(text))text=text.map(x=>typeof x==='string'?x:(x?.text??x?.content??x?.name??'')).join('');
+  else if(text&&typeof text==='object')text=String(text.text??text.content??text.message??'');
+  text=String(text??'');
   let out='';
   if(platform==='kick'){
     const re=/\[emote:(\d+):([^\]]+)\]/g;
@@ -2156,6 +2163,7 @@ function chatTextHtml(text,emotes,platform){
       out+='<img class="chat-emote" src="'+url+'" alt="'+esc(m[2])+'" title="'+esc(m[2])+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createTextNode(this.alt))">';
       at=re.lastIndex;
     }
+    // Kick'in metin içi emote işaretleri yoksa normal mesaj metnini olduğu gibi göster.
     return out+esc(text.slice(at));
   }
   // Twitch IRC emote konumları UTF-16 indeksleriyle gelir.
