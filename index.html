@@ -199,7 +199,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   border-radius:12px;background:rgba(255,255,255,.025);min-width:0;
 }
 .spam-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.spam-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.spam-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:10px 0}
 .spam-kpi{padding:9px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.025);min-width:0}
 .spam-kpi span{display:block;color:var(--muted);font-size:.7rem;line-height:1.3}
 .spam-kpi b{display:block;font-size:1.15rem;margin-top:3px;font-variant-numeric:tabular-nums}
@@ -211,7 +211,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .spam-bar{height:4px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:4px;min-width:45px}
 .spam-bar i{display:block;height:100%;background:var(--accent);border-radius:5px}
 .spam-table td:nth-child(2),.spam-table td:nth-child(3),.spam-table td:nth-child(4),.spam-table td:nth-child(5){font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-@media(max-width:520px){.spam-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.spam-kpi{padding:7px}.spam-kpi b{font-size:1rem}.spam-table{min-width:570px}}
+@media(max-width:520px){.spam-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.spam-kpi{padding:7px}.spam-kpi b{font-size:1rem}.spam-table{min-width:570px}}
 .spam-head strong{font-size:.96rem}
 .spam-sub{font-size:.78rem;color:var(--muted);margin-top:3px}
 .spam-total{font-size:.8rem;font-weight:800;color:var(--accent);white-space:nowrap}
@@ -584,13 +584,23 @@ body{
 }
 .brand{align-items:center;gap:13px;position:relative;z-index:1}
 .brand-maker{
-  display:inline-flex;align-items:center;padding:0;margin:0;
-  border:0;background:transparent;text-decoration:none;color:var(--muted);
-  font-size:.56rem;font-weight:700;letter-spacing:.13em;line-height:1;
-  transition:color .2s ease;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:8px;padding:4px 9px 4px 4px;margin:0;
+  border:1px solid rgba(255,255,255,.09);border-radius:10px;
+  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+  text-decoration:none;color:var(--fg);white-space:nowrap;
+  box-shadow:0 3px 12px rgba(0,0,0,.12);transition:border-color .2s ease,transform .2s ease;
 }
-.brand-maker:hover{color:var(--fg)}
-.brand-divider{width:1px;height:34px;background:var(--line)}
+.brand-maker:hover{border-color:rgba(255,145,105,.42);transform:translateY(-1px)}
+.brand-mark{
+  width:25px;height:25px;display:grid;place-items:center;flex:none;border-radius:7px;
+  color:#fff;font-size:.83rem;font-weight:900;letter-spacing:-.06em;
+  background:linear-gradient(145deg,#ffb16d 0%,#ff704f 52%,#d94d53 100%);
+  box-shadow:0 2px 9px rgba(255,112,79,.28),inset 0 1px rgba(255,255,255,.38);
+}
+.brand-maker-copy{display:grid;gap:2px;line-height:1}
+.brand-maker-copy small{font-size:.48rem;font-weight:800;letter-spacing:.19em;color:#ffad86}
+.brand-maker-copy strong{font-size:.68rem;font-weight:850;letter-spacing:.105em;color:#eef3ff}
+.brand-divider{width:1px;height:29px;background:var(--line)}
 .brand-title{display:grid;gap:1px}
 .brand-title h1{font-size:clamp(1.25rem,2.2vw,1.75rem);letter-spacing:-.045em}
 .brand-title span{display:block;color:var(--muted);font-size:.75rem}
@@ -862,7 +872,7 @@ body.chat-modal-open{overflow:hidden}
 .history-head p{margin:4px 0 0;color:var(--muted);font-size:.82rem}
 .history-tools{display:flex;align-items:center;gap:10px}
 .history-tools input{flex:1;min-width:0}
-.history-tools span{white-space:nowrap;color:var(--muted);font-size:.8rem}
+.history-tools span{white-space:nowrap;color:var(--muted);font-size:.8rem} .history-window-options{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.history-window-options .btn{padding:6px 9px;font-size:.74rem}@media(max-width:700px){.history-tools{flex-wrap:wrap}.history-window-options{order:3;width:100%;justify-content:flex-start}}
 .history-feed{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;align-content:start;gap:3px}
 .history-item{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;padding:6px 8px;border-radius:7px;overflow-wrap:anywhere}
 .history-item:hover{background:rgba(255,255,255,.045)}
@@ -871,13 +881,13 @@ body.chat-modal-open{overflow:hidden}
 .history-item .u{font-weight:750}
 .history-item .t{overflow-wrap:anywhere}
 @media(max-width:600px){.history-modal{padding:7px}.history-card{width:100%;height:94vh;padding:11px}.history-head{align-items:center}.history-head p{font-size:.72rem}}
-\n</style>
+\n.spam-kpi-combined{border-color:rgba(255,106,77,.55)!important;background:rgba(255,106,77,.09)!important}.spam-kpi-combined span{color:#ff9a82!important;font-weight:700}.spam-kpi-combined b{color:#fff!important;font-size:1.35rem}</style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <a class="brand-maker" href="mailto:tyrisbon@gmail.com" aria-label="Geliştiriciye e-posta gönder" title="Geliştiriciye e-posta gönder">DEVELOPED BY TYRISBON</a>
+      <a class="brand-maker" href="mailto:tyrisbon@gmail.com" aria-label="Developer Tyrisbon — e-posta gönder" title="Developer Tyrisbon tarafından geliştirildi"><span class="brand-mark" aria-hidden="true">T</span><span class="brand-maker-copy"><small>DEVELOPER</small><strong>TYRISBON</strong></span></a>
       <span class="brand-divider" aria-hidden="true"></span>
       <div class="brand-title"><h1>Çekiliş Masası</h1><span>Sohbeti okur, giriş gerekmez</span></div>
     </div>
@@ -1036,7 +1046,7 @@ body.chat-modal-open{overflow:hidden}
                 <strong>Canlı sohbet analizleri</strong>
                 <div class="spam-sub">Mesaj, tekrar, emoji ve gönderim hızı · otomatik engelleme yok</div>
               </div>
-              <div class="spam-total" id="spamTotal">0 mesaj</div>
+              <div class="spam-total" id="spamTotal">Toplam 0</div>
             </div>
             <div class="spam-controls" role="group" aria-label="İstatistik zaman aralığı">
               <button class="btn sm active" type="button" data-spam-window="30">30 saniye</button>
@@ -1045,16 +1055,19 @@ body.chat-modal-open{overflow:hidden}
               <button class="btn sm ghost" type="button" data-spam-window="600">10 dakika</button>
               <button class="btn sm ghost" type="button" data-spam-window="1200">20 dakika</button>
               <button class="btn sm ghost" type="button" data-spam-window="1800">30 dakika</button>
+              <button class="btn sm danger" id="spamReset" type="button" title="Canlı analiz tablosundaki mesaj, yazı, emote ve tekrar sayaçlarını sıfırla">İstatistikleri sıfırla</button>
             </div>
             <div class="spam-kpis">
               <div class="spam-kpi"><span>Aktif kullanıcı</span><b id="spamUsers">0</b></div>
-              <div class="spam-kpi"><span>Emoji / özel ifade</span><b id="spamEmojiTotal">0</b></div>
+              <div class="spam-kpi"><span>Yazılı mesaj</span><b id="spamMessageTotal" aria-live="polite">0</b></div>
+              <div class="spam-kpi"><span>Emote / emoji</span><b id="spamEmojiTotal" aria-live="polite">0</b></div>
+              <div class="spam-kpi spam-kpi-combined"><span>GENEL TOPLAM · Mesaj + emote</span><b id="spamCombinedTotal" aria-live="polite">0</b></div>
               <div class="spam-kpi"><span>Tekrarlanan mesaj</span><b id="spamRepeatTotal">0</b></div>
             </div>
             <div class="spam-tools">
               <input id="spamSearch" type="search" placeholder="Kullanıcı ara..." aria-label="Spam tablosunda kullanıcı ara">
               <select id="spamSort" aria-label="İstatistik sıralaması">
-                <option value="count">Mesaj sayısı</option>
+                <option value="count">Toplam mesaj + emote</option>
                 <option value="repeat">Tekrar sayısı</option>
                 <option value="emoji">Emoji sayısı</option>
                 <option value="rate">Dakikadaki mesaj</option>
@@ -1062,8 +1075,8 @@ body.chat-modal-open{overflow:hidden}
             </div>
             <div class="spam-table-wrap">
               <table class="spam-table">
-                <thead><tr><th>Kullanıcı <small style="font-weight:400">(geçmiş için adına tıkla)</small></th><th>Mesaj</th><th>Tekrar</th><th>Emoji / emote</th><th>Hız</th><th>Son mesaj</th></tr></thead>
-                <tbody id="spamRows"><tr><td colspan="6" class="spam-empty">Sohbet mesajları geldikçe burada listelenir.</td></tr></tbody>
+                <thead><tr><th>Kullanıcı <small style="font-weight:400">(geçmiş için adına tıkla)</small></th><th>Toplam</th><th>Yazılı mesaj</th><th>Tekrar</th><th>Emoji / emote</th><th>Hız</th><th>Son mesaj</th></tr></thead>
+                <tbody id="spamRows"><tr><td colspan="7" class="spam-empty">Sohbet mesajları geldikçe burada listelenir.</td></tr></tbody>
               </table>
             </div>
             <div class="spam-legend">“Tekrar”: aynı kullanıcının aynı mesajı birden fazla göndermesi. “Yoğun”: dakikada 10 veya üzeri mesaj. Bu etiketler yalnızca bilgi verir; kimseyi engellemez.</div>
@@ -1084,6 +1097,13 @@ body.chat-modal-open{overflow:hidden}
     </header>
     <div class="history-tools">
       <input id="chatHistorySearch" type="search" placeholder="Kullanıcı veya mesaj ara..." aria-label="Mesaj geçmişinde ara">
+      <div class="history-window-options" role="group" aria-label="Mesaj geçmişi zaman aralığı">
+        <button class="btn sm ghost" type="button" data-history-window="30">30 sn</button>
+        <button class="btn sm ghost" type="button" data-history-window="60">1 dk</button>
+        <button class="btn sm ghost" type="button" data-history-window="300">5 dk</button>
+        <button class="btn sm ghost" type="button" data-history-window="600">10 dk</button>
+        <button class="btn sm active" type="button" data-history-window="1800">30 dk</button>
+      </div>
       <span id="chatHistoryCount">0 mesaj</span>
     </div>
     <div class="history-feed" id="chatHistoryFeed"><div class="empty">Henüz kaydedilmiş mesaj yok.</div></div>
@@ -1208,14 +1228,20 @@ function load(){
       winners=d.winners||[];
       (d.rejected||[]).forEach(k=>rejected.add(k));
       if(d.open&&!(d.closesAt&&Date.now()>=d.closesAt)){open=true;closesAt=d.closesAt||0}
+      if(Array.isArray(d.spamEvents)){
+        const cutoff=Date.now()-1800000;
+        d.spamEvents.filter(e=>e&&Number(e.at)>=cutoff).slice(-10000).forEach(e=>spamEvents.push(e));
+      }
       resumeConn=!!d.connected;
     }
   }catch(e){}
 }
 let saveT=0;
 function saveNow(){
+  clearTimeout(saveT);
   try{localStorage.setItem(STORE,JSON.stringify({settings:S}))}catch(e){}
-  try{sessionStorage.setItem(STORE,JSON.stringify({participants:Array.from(participants.values()),winners,rejected:Array.from(rejected),open,closesAt,connected:!!want&&!demoT}))}catch(e){}
+  // F5 sonrası katılımcılar, çekiliş durumu ve son 30 dakikalık mesaj istatistikleri korunur.
+  try{sessionStorage.setItem(STORE,JSON.stringify({participants:Array.from(participants.values()),winners,rejected:Array.from(rejected),open,closesAt,connected:!!want&&!demoT,spamEvents:spamEvents.slice(-10000)}))}catch(e){}
 }
 function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,300)}
 
@@ -1274,6 +1300,11 @@ try{
 }catch(e){chatHistory=[]}
 function persistChatHistory(){
   try{localStorage.setItem(CHAT_HISTORY_KEY,JSON.stringify(chatHistory.slice(-CHAT_HISTORY_LIMIT)))}catch(e){}
+}
+function flushAllSessionData(){
+  saveNow();
+  clearTimeout(chatHistorySaveTimer);
+  persistChatHistory();
 }
 function archiveChatMessage(m,hit){
   chatHistory.push({
@@ -1336,8 +1367,7 @@ function openChatHistory(){
 function openUserChatHistory(userKey,userName){
   chatHistoryFilterUser=userKey;
   chatHistoryFilterLabel=userName;
-  // Kullanıcının tüm kayıtlı geçmişini göster; canlı sayaç penceresi geçmişi daraltmasın.
-  chatHistoryWindowSec=Number.MAX_SAFE_INTEGER;
+  // Kullanıcı geçmişinde de seçili zaman filtresini uygula.
   $('#chatHistorySearch').value='';
   $('#chatHistoryModal').hidden=false;
   renderChatHistory();
@@ -1353,13 +1383,33 @@ $('#spamRows')?.addEventListener('click',e=>{
   openUserChatHistory(btn.dataset.historyUser,btn.dataset.historyName||'Kullanıcı');
 });
 $('#chatHistorySearch')?.addEventListener('input',renderChatHistory);
+document.querySelectorAll('[data-history-window]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    chatHistoryWindowSec=Number(btn.dataset.historyWindow)||1800;
+    document.querySelectorAll('[data-history-window]').forEach(b=>{
+      const active=b===btn;
+      b.classList.toggle('active',active);
+      b.classList.toggle('ghost',!active);
+    });
+    renderChatHistory();
+  });
+});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!$('#chatHistoryModal').hidden)closeChatHistory();
 });
 
 /* ---------- canlı sohbet yoğunluğu / spam sayacı ---------- */
 // 30 dakikalık kayan veri penceresi; tüm zaman filtreleri aynı zaman damgalarından hesaplanır.
+const SPAM_EVENTS_KEY='cekilis-masasi-spam-events-v2';
 const spamEvents=[];
+// Yazılı mesajlar ve emote olayları birlikte saklanır; sayfa yenilense de son 30 dakikalık kayıt korunur.
+try{
+  const savedSpam=JSON.parse(localStorage.getItem(SPAM_EVENTS_KEY)||'[]');
+  if(Array.isArray(savedSpam)) spamEvents.push(...savedSpam.filter(e=>e&&Number.isFinite(e.at)&&e.at>Date.now()-1800000).slice(-10000));
+}catch(e){}
+function persistSpamEvents(){
+  try{localStorage.setItem(SPAM_EVENTS_KEY,JSON.stringify(spamEvents.slice(-10000)))}catch(e){}
+}
 let spamWindowSec=30;
 function emojiCount(text){
   try{return (String(text||'').match(/\p{Extended_Pictographic}/gu)||[]).length}
@@ -1382,26 +1432,49 @@ function chatEmoteCount(m){
   }
   return 0;
 }
+function hasWrittenWords(m){
+  let text=String(m.text||'');
+  // Kick mesajındaki metin içi emote işaretlerini yazıdan ayır.
+  text=text.replace(/\[emote:\d+:[^\]]+\]/g,' ');
+  // Twitch IRC emote konumlarını metinden çıkar (konumlar UTF-16 indeksidir).
+  if(m.platform==='twitch'&&m.emotes){
+    const ranges=[];
+    String(m.emotes).split('/').forEach(group=>{
+      const parts=group.split(':');
+      if(parts.length!==2)return;
+      parts[1].split(',').forEach(pos=>{const mm=pos.match(/^(\d+)-(\d+)$/);if(mm)ranges.push([+mm[1],+mm[2]+1])});
+    });
+    ranges.sort((a,b)=>b[0]-a[0]).forEach(([a,b])=>{text=text.slice(0,a)+' '+text.slice(b)});
+  }
+  // Emoji tek başına yazılı mesaj sayılmaz; metin + emoji ise yazılı mesajdır.
+  try{text=text.replace(/\p{Extended_Pictographic}/gu,' ')}catch(e){}
+  return !!text.replace(/\s+/g,' ').trim();
+}
 function trackSpamMessage(m){
   const now=Date.now();
+  const emoji=emojiCount(m.text)+chatEmoteCount(m);
+  const written=hasWrittenWords(m);
   spamEvents.push({
     at:now,
     key:String(m.platform||'')+':'+String(m.login||m.name||'').toLowerCase(),
     name:String(m.name||m.login||'Bilinmeyen'),
     text:String(m.text||''),
     normalized:normalizedChatText(m.text),
-    emoji:emojiCount(m.text)+chatEmoteCount(m),
+    written:written?1:0,
+    emoji:emoji,
+    total:(written?1:0)+emoji,
     emotes:m.emotes||'',
     platform:m.platform||''
   });
   pruneSpamEvents(now);
+  persistSpamEvents();
   renderSpamStats(now);
 }
 function pruneSpamEvents(now=Date.now()){
   const cutoff=now-1800000;
   let first=0;
   while(first<spamEvents.length&&spamEvents[first].at<cutoff)first++;
-  if(first)spamEvents.splice(0,first);
+  if(first){spamEvents.splice(0,first);persistSpamEvents();}
 }
 function renderSpamStats(now=Date.now()){
   const body=$('#spamRows');
@@ -1409,14 +1482,14 @@ function renderSpamStats(now=Date.now()){
   pruneSpamEvents(now);
   const cutoff=now-spamWindowSec*1000;
   const grouped=new Map();
-  let total=0,emojiTotal=0,repeatTotal=0;
+  let emojiTotal=0,writtenTotal=0,repeatTotal=0;
   for(let i=0;i<spamEvents.length;i++){
     const e=spamEvents[i];
     if(e.at<cutoff)continue;
-    total++;emojiTotal+=e.emoji;
+    emojiTotal+=e.emoji;writtenTotal+=e.written;
     let item=grouped.get(e.key);
-    if(!item){item={key:e.key,name:e.name,count:0,emoji:0,last:e,repeats:0,textCounts:new Map()};grouped.set(e.key,item)}
-    item.count++;item.emoji+=e.emoji;
+    if(!item){item={key:e.key,name:e.name,count:0,written:0,emoji:0,last:e,repeats:0,textCounts:new Map()};grouped.set(e.key,item)}
+    item.count+=e.total;item.written+=e.written;item.emoji+=e.emoji;
     if(e.at>=item.last.at)item.last=e;
     if(e.normalized){
       const n=item.textCounts.get(e.normalized)||0;
@@ -1429,8 +1502,13 @@ function renderSpamStats(now=Date.now()){
     item.rate=item.count/(spamWindowSec/60);
     return item;
   });
-  $('#spamTotal').textContent=total.toLocaleString('tr-TR')+' mesaj';
+  const combinedTotal=writtenTotal+emojiTotal;
+  const windowLabel=spamWindowSec<60?spamWindowSec+' saniye':(spamWindowSec/60)+' dakika';
+  $('#spamTotal').textContent='GENEL TOPLAM '+combinedTotal.toLocaleString('tr-TR');
+  $('#spamTotal').setAttribute('title','Son '+windowLabel+': '+writtenTotal+' yazılı mesaj + '+emojiTotal+' emote/emoji');
   $('#spamUsers').textContent=rows.length.toLocaleString('tr-TR');
+  $('#spamMessageTotal').textContent=writtenTotal.toLocaleString('tr-TR');
+  $('#spamCombinedTotal').textContent=combinedTotal.toLocaleString('tr-TR');
   $('#spamEmojiTotal').textContent=emojiTotal.toLocaleString('tr-TR');
   $('#spamRepeatTotal').textContent=repeatTotal.toLocaleString('tr-TR');
   const query=norm($('#spamSearch')?.value||'');
@@ -1438,7 +1516,7 @@ function renderSpamStats(now=Date.now()){
   const visible=rows.filter(x=>!query||norm(x.name).includes(query));
   visible.sort((a,b)=>(b[sort]||0)-(a[sort]||0)||b.last.at-a.last.at);
   if(!visible.length){
-    body.innerHTML='<tr><td colspan="6" class="spam-empty">Bu zaman aralığında eşleşen mesaj yok.</td></tr>';
+    body.innerHTML='<tr><td colspan="7" class="spam-empty">Bu zaman aralığında eşleşen mesaj yok.</td></tr>';
     return;
   }
   const max=Math.max(1,...visible.map(x=>x.count));
@@ -1448,6 +1526,7 @@ function renderSpamStats(now=Date.now()){
     return '<tr>'+
       '<td><div class="spam-user"><button class="spam-user-link" type="button" data-history-user="'+esc(item.key)+'" data-history-name="'+esc(item.name)+'" title="'+esc(item.name)+' adlı kullanıcının mesaj geçmişini aç">'+esc(item.name)+'</button>'+rate+repeat+'</div><div class="spam-bar"><i style="width:'+(item.count/max*100).toFixed(1)+'%"></i></div></td>'+
       '<td>'+item.count.toLocaleString('tr-TR')+'</td>'+
+      '<td>'+item.written.toLocaleString('tr-TR')+'</td>'+
       '<td>'+item.repeats.toLocaleString('tr-TR')+'</td>'+
       '<td>'+item.emoji.toLocaleString('tr-TR')+'</td>'+
       '<td>'+item.rate.toFixed(1)+'</td>'+
@@ -1457,7 +1536,7 @@ function renderSpamStats(now=Date.now()){
 }
 document.querySelectorAll('[data-spam-window]').forEach(btn=>{
   btn.addEventListener('click',()=>{
-    spamWindowSec=Number(btn.dataset.spamWindow)||30;
+    spamWindowSec=Math.max(1,Number(btn.dataset.spamWindow)||30);
     document.querySelectorAll('[data-spam-window]').forEach(b=>{
       const active=b===btn;
       b.classList.toggle('active',active);
@@ -1468,6 +1547,13 @@ document.querySelectorAll('[data-spam-window]').forEach(btn=>{
 });
 $('#spamSearch')?.addEventListener('input',()=>renderSpamStats());
 $('#spamSort')?.addEventListener('change',()=>renderSpamStats());
+$('#spamReset')?.addEventListener('click',()=>{
+  if(!confirm('Canlı sohbet analizindeki tüm sayaçlar ve kullanıcı tablosu sıfırlansın mı? Görünen sohbet ve mesaj geçmişi silinmez.'))return;
+  spamEvents.length=0;
+  try{localStorage.setItem(SPAM_EVENTS_KEY,'[]')}catch(e){}
+  renderSpamStats();
+  toast('Canlı sohbet istatistikleri sıfırlandı');
+});
 setInterval(()=>renderSpamStats(),1000);
 
 // Sohbet alanı: bağımsız pencere, küçültme/geri açma ve gerçek tam ekran.
@@ -1542,9 +1628,9 @@ document.addEventListener('fullscreenchange',()=>{
 });
 $('#chatClear')?.addEventListener('click',()=>{
   $('#feed').replaceChildren();
-  spamEvents.length=0;
+  // Sohbet ekranını temizlemek analiz kayıtlarını silmez; yazılı mesaj ve emote sayaçları korunur.
   renderSpamStats();
-  chatState.textContent='Sohbet ve anlık istatistikler temizlendi';
+  chatState.textContent='Sohbet ekranı temizlendi; mesaj ve emote istatistikleri korundu';
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&chatPane.classList.contains('is-expanded')&&!document.fullscreenElement)closeChatWindow();
@@ -1670,6 +1756,26 @@ async function kickResolve(slug){
   }
   throw new Error('Kick, oda numarasını tarayıcıdan otomatik vermiyor. Aşağıdaki "bu adresi aç" bağlantısına tıkla, açılan sayfadaki yazının hepsini kopyala ve Kick oda ID kutusuna yapıştırıp tekrar Bağlan\'a bas.');
 }
+function extractKickMessageText(value,depth=0){
+  if(value==null||depth>12)return '';
+  if(typeof value==='string')return value;
+  if(typeof value==='number')return String(value);
+  if(Array.isArray(value))return value.map(v=>extractKickMessageText(v,depth+1)).join('');
+  if(typeof value!=='object')return '';
+  // Önce mesaj metnini taşıyan alanları dene. Birden fazla parça varsa hepsini birleştir.
+  const preferred=['text','content','message','body','value','segments','parts','children','data','payload'];
+  const found=preferred.filter(k=>value[k]!=null);
+  if(found.length){
+    return found.map(k=>extractKickMessageText(value[k],depth+1)).filter(Boolean).join('');
+  }
+  // Kick rich-message parçaları kimi sürümlerde type/text yerine farklı alanlarla gelebilir.
+  // Kimlik, renk ve zaman gibi metin olmayan üstverileri atla.
+  const skip=new Set(['id','type','kind','name','username','slug','url','src','width','height','timestamp','created_at','color','style','metadata','identity','badges']);
+  return Object.entries(value)
+    .filter(([k,v])=>!skip.has(k.toLowerCase())&&(typeof v==='string'||typeof v==='number'||Array.isArray(v)||typeof v==='object'))
+    .map(([,v])=>extractKickMessageText(v,depth+1))
+    .filter(Boolean).join('');
+}
 function kickMessage(ev,ctx){
   const e=ev.event;
   if(e==='pusher:connection_established'){
@@ -1707,10 +1813,11 @@ function kickMessage(ev,ctx){
     }
   });
   const login=d.sender.slug||d.sender.username;
-  let content=d.content??d.text??d.message??'';
-  if(Array.isArray(content))content=content.map(x=>typeof x==='string'?x:(x?.text??x?.content??x?.name??'')).join('');
-  else if(content&&typeof content==='object')content=String(content.text??content.content??content.message??'');
-  handleChat({id:d.id||d.message_id,platform:'kick',login,name:d.sender.username||login,text:String(content??''),emotes:d.emotes||'',roles:Array.from(roles),months,broadcaster:bc});
+  // Kick mesaj içeriği bazen düz metin, bazen iç içe dizi/nesne (rich message) gelir.
+  // Sadece emote parçalarını değil, metin parçalarını da sırayla birleştir.
+  const content=d.content??d.text??d.message??d.body??d;
+  const text=extractKickMessageText(content);
+  handleChat({id:d.id||d.message_id,platform:'kick',login,name:d.sender.username||login,text,emotes:d.emotes||'',roles:Array.from(roles),months,broadcaster:bc});
 }
 
 /* ---------- bağlantı yönetimi ---------- */
@@ -2150,7 +2257,8 @@ function renderWinners(){
 }
 function chatTextHtml(text,emotes,platform){
   // Bazı platform olaylarında içerik dizi/nesne olarak gelebilir; metni kaybetme.
-  if(Array.isArray(text))text=text.map(x=>typeof x==='string'?x:(x?.text??x?.content??x?.name??'')).join('');
+  if(platform==='kick'&&(Array.isArray(text)||(text&&typeof text==='object')))text=extractKickMessageText(text);
+  else if(Array.isArray(text))text=text.map(x=>typeof x==='string'?x:(x?.text??x?.content??x?.name??'')).join('');
   else if(text&&typeof text==='object')text=String(text.text??text.content??text.message??'');
   text=String(text??'');
   let out='';
@@ -2199,7 +2307,7 @@ function renderFeed(m,hit){
 }
 function addFeed(m,hit){renderFeed(m,hit)}
 
-window.addEventListener('beforeunload',persistChatHistory);
+window.addEventListener('beforeunload',()=>{persistChatHistory();persistSpamEvents();});
 
 /* ---------- CSV ---------- */
 function download(name,rows){
@@ -2341,10 +2449,10 @@ function init(){
 
   window.addEventListener('online',()=>{if(want&&!conn&&!opening){clearTimeout(retryT);retry=0;open_(cleanChannel(S.channel))}});
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){saveNow();return}
+    if(document.hidden){flushAllSessionData();return}
     if(want&&!conn&&!opening){clearTimeout(retryT);open_(cleanChannel(S.channel))}
   });
-  window.addEventListener('pagehide',saveNow);
+  window.addEventListener('pagehide',flushAllSessionData);
   if(resumeConn&&cleanChannel(S.channel))connect(); // F5 sonrası sohbete otomatik yeniden bağlan
 }
 // Alt menü bilgi pencereleri
