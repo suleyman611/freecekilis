@@ -223,6 +223,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .spam-table th{position:sticky;top:0;background:var(--panel);color:var(--muted);font-size:.72rem;z-index:1}
 .spam-table td:nth-child(2){font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .spam-user{font-weight:750;overflow-wrap:anywhere}
+.spam-user-link{display:inline;padding:0;border:0;background:transparent;color:var(--fg);font:inherit;font-weight:800;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,121,94,.45);text-underline-offset:3px}
+.spam-user-link:hover{color:#ffad98;text-decoration-color:var(--accent)}
+.spam-user-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
 .spam-last{max-width:420px;overflow-wrap:anywhere;color:var(--fg);opacity:.9}
 .spam-last .chat-emote{display:inline-block;width:auto;height:1.65em;max-width:100px;vertical-align:middle;object-fit:contain;margin:0 1px}
 .spam-empty{text-align:center!important;color:var(--muted);padding:16px!important}
@@ -848,7 +851,27 @@ body.chat-modal-open{overflow:hidden}
  }
 }
 
-</style>
+
+/* ---- Kalıcı mesaj geçmişi: canlı akıştan bağımsız görüntüleyici ---- */
+.history-modal[hidden]{display:none!important}
+.history-modal{position:fixed;inset:0;z-index:11000;display:grid;place-items:center;padding:18px}
+.history-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(5px)}
+.history-card{position:relative;z-index:1;width:min(980px,96vw);height:min(82vh,850px);display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid #526887;border-radius:16px;background:linear-gradient(155deg,#14213a,#0f192c);box-shadow:0 24px 90px #000d;min-height:0}
+.history-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.history-head h2{font-size:1.2rem;color:var(--fg)}
+.history-head p{margin:4px 0 0;color:var(--muted);font-size:.82rem}
+.history-tools{display:flex;align-items:center;gap:10px}
+.history-tools input{flex:1;min-width:0}
+.history-tools span{white-space:nowrap;color:var(--muted);font-size:.8rem}
+.history-feed{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;align-content:start;gap:3px}
+.history-item{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;padding:6px 8px;border-radius:7px;overflow-wrap:anywhere}
+.history-item:hover{background:rgba(255,255,255,.045)}
+.spam-user-history{padding:4px 8px!important;min-height:28px!important;font-size:.72rem!important;white-space:nowrap}
+.history-time{font: .7rem var(--font-mono);color:var(--muted);white-space:nowrap}
+.history-item .u{font-weight:750}
+.history-item .t{overflow-wrap:anywhere}
+@media(max-width:600px){.history-modal{padding:7px}.history-card{width:100%;height:94vh;padding:11px}.history-head{align-items:center}.history-head p{font-size:.72rem}}
+\n</style>
 </head>
 <body>
 <div class="wrap">
@@ -997,6 +1020,7 @@ body.chat-modal-open{overflow:hidden}
           <div class="chat-toolbar">
             <div class="chat-toolbar-title"><strong>Canlı sohbet</strong><span id="chatState">Normal görünüm</span></div>
             <div class="chat-toolbar-actions">
+              <button class="btn sm" id="chatHistoryOpen" type="button" title="Kaydedilen mesaj geçmişini görüntüle">Mesaj geçmişi</button>
               <button class="btn sm" id="chatExpand" type="button" title="Sohbeti ayrı açılır pencerede göster">Açılır pencere</button>
               <button class="btn sm" id="chatFullscreen" type="button" title="Gerçek tam ekran">Tam ekran</button>
               <button class="btn sm ghost" id="chatMinimize" type="button" title="Sohbet penceresini küçült">Küçült</button>
@@ -1038,7 +1062,7 @@ body.chat-modal-open{overflow:hidden}
             </div>
             <div class="spam-table-wrap">
               <table class="spam-table">
-                <thead><tr><th>Kullanıcı</th><th>Mesaj</th><th>Tekrar</th><th>Emoji / emote</th><th>Hız</th><th>Son mesaj</th></tr></thead>
+                <thead><tr><th>Kullanıcı <small style="font-weight:400">(geçmiş için adına tıkla)</small></th><th>Mesaj</th><th>Tekrar</th><th>Emoji / emote</th><th>Hız</th><th>Son mesaj</th></tr></thead>
                 <tbody id="spamRows"><tr><td colspan="6" class="spam-empty">Sohbet mesajları geldikçe burada listelenir.</td></tr></tbody>
               </table>
             </div>
@@ -1050,6 +1074,20 @@ body.chat-modal-open{overflow:hidden}
       </section>
     </div>
   </div>
+</div>
+<div class="history-modal" id="chatHistoryModal" hidden role="dialog" aria-modal="true" aria-labelledby="chatHistoryTitle">
+  <div class="history-backdrop" data-history-close></div>
+  <section class="history-card">
+    <header class="history-head">
+      <div><h2 id="chatHistoryTitle">Mesaj geçmişi</h2><p>Geçmişi incelerken canlı bağlantı, veri toplama ve aktif spam sayacı çalışmaya devam eder.</p></div>
+      <button class="btn sm" type="button" data-history-close aria-label="Geçmişi kapat">Kapat ✕</button>
+    </header>
+    <div class="history-tools">
+      <input id="chatHistorySearch" type="search" placeholder="Kullanıcı veya mesaj ara..." aria-label="Mesaj geçmişinde ara">
+      <span id="chatHistoryCount">0 mesaj</span>
+    </div>
+    <div class="history-feed" id="chatHistoryFeed"><div class="empty">Henüz kaydedilmiş mesaj yok.</div></div>
+  </section>
 </div>
 <div class="ov" id="drawOverlay" role="dialog" aria-modal="true" aria-label="Çekiliş" hidden>
   <canvas id="confetti"></canvas>
@@ -1222,6 +1260,102 @@ function pool(){
   });
 }
 
+/* ---------- kalıcı mesaj geçmişi (canlı bağlantıdan bağımsız) ---------- */
+// Geçmiş ekranı yalnızca bu arşivi okur. WebSocket, spamEvents ve sayaç zamanlayıcısına dokunmaz.
+const CHAT_HISTORY_KEY='cekilis-masasi-chat-history-v1';
+const CHAT_HISTORY_LIMIT=5000;
+let chatHistory=[];
+let chatHistoryFilterUser='';
+let chatHistoryFilterLabel='';
+let chatHistoryWindowSec=1800;
+try{
+  const saved=JSON.parse(localStorage.getItem(CHAT_HISTORY_KEY)||'[]');
+  if(Array.isArray(saved))chatHistory=saved.slice(-CHAT_HISTORY_LIMIT);
+}catch(e){chatHistory=[]}
+function persistChatHistory(){
+  try{localStorage.setItem(CHAT_HISTORY_KEY,JSON.stringify(chatHistory.slice(-CHAT_HISTORY_LIMIT)))}catch(e){}
+}
+function archiveChatMessage(m,hit){
+  chatHistory.push({
+    at:Date.now(),key:String(m.platform||'demo')+':'+String(m.login||m.name||'').toLowerCase(),
+    platform:m.platform||'demo',login:m.login||m.name||'',
+    name:m.name||m.login||'Bilinmeyen',text:String(m.text||''),
+    emotes:m.emotes||'',roles:Array.isArray(m.roles)?m.roles:[],
+    months:Number(m.months)||0,broadcaster:!!m.broadcaster,hit:!!hit
+  });
+  if(chatHistory.length>CHAT_HISTORY_LIMIT)chatHistory.splice(0,chatHistory.length-CHAT_HISTORY_LIMIT);
+  // Her mesajda senkron yazma yerine kısa aralıkla toplu kaydet.
+  scheduleChatHistorySave();
+  if(!$('#chatHistoryModal')?.hidden)renderChatHistory();
+}
+let chatHistorySaveTimer=0;
+function scheduleChatHistorySave(){
+  clearTimeout(chatHistorySaveTimer);
+  chatHistorySaveTimer=setTimeout(persistChatHistory,700);
+}
+function renderChatHistory(){
+  const target=$('#chatHistoryFeed');
+  if(!target)return;
+  const q=norm($('#chatHistorySearch')?.value||'');
+  const cutoff=Date.now()-chatHistoryWindowSec*1000;
+  const rows=chatHistory.filter(m=>{
+    const userKey=m.key||String(m.platform||'demo')+':'+String(m.login||m.name||'').toLowerCase();
+    return m.at>=cutoff&&(!chatHistoryFilterUser||userKey===chatHistoryFilterUser)&&
+      (!q||norm(m.name).includes(q)||norm(m.login).includes(q)||norm(m.text).includes(q));
+  });
+  const rangeLabel=chatHistoryWindowSec>=60?(chatHistoryWindowSec/60)+' dakika':chatHistoryWindowSec+' saniye';
+  $('#chatHistoryTitle').textContent=chatHistoryFilterLabel?
+    chatHistoryFilterLabel+' · '+rangeLabel+' mesaj geçmişi':'Mesaj geçmişi · '+rangeLabel;
+  $('#chatHistoryCount').textContent=rows.length.toLocaleString('tr-TR')+' mesaj';
+  if(!rows.length){
+    target.innerHTML='<div class="empty">'+(chatHistory.length?'Bu kişi ve zaman aralığında mesaj bulunamadı.':'Henüz kaydedilmiş mesaj yok.')+'</div>';
+    return;
+  }
+  // Son mesajlar üstte; tüm geçmiş arşivde saklanır.
+  target.innerHTML=rows.slice().reverse().map(m=>{
+    const d=new Date(m.at);
+    const stamp=d.toLocaleDateString('tr-TR')+' '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    const roleInfo={roles:m.roles||[],months:m.months||0};
+    return '<div class="history-item'+(m.hit?' hit':'')+'">'+
+      '<span class="history-time">'+stamp+'</span>'+
+      '<span class="plat '+esc(m.platform)+'"></span>'+
+      tagsHtml(roleInfo,false)+(m.broadcaster?'<span class="tag bc">Yayıncı</span>':'')+
+      '<span class="u">'+esc(m.name)+'</span>'+
+      '<span class="t">'+chatTextHtml(m.text,m.emotes,m.platform)+'</span></div>';
+  }).join('');
+}
+function openChatHistory(){
+  chatHistoryFilterUser='';
+  chatHistoryFilterLabel='';
+  chatHistoryWindowSec=1800;
+  $('#chatHistorySearch').value='';
+  $('#chatHistoryModal').hidden=false;
+  renderChatHistory();
+  $('#chatHistorySearch').focus();
+}
+function openUserChatHistory(userKey,userName){
+  chatHistoryFilterUser=userKey;
+  chatHistoryFilterLabel=userName;
+  chatHistoryWindowSec=spamWindowSec;
+  $('#chatHistorySearch').value='';
+  $('#chatHistoryModal').hidden=false;
+  renderChatHistory();
+}
+function closeChatHistory(){
+  $('#chatHistoryModal').hidden=true;
+}
+$('#chatHistoryOpen')?.addEventListener('click',openChatHistory);
+document.querySelectorAll('[data-history-close]').forEach(el=>el.addEventListener('click',closeChatHistory));
+$('#spamRows')?.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-history-user]');
+  if(!btn)return;
+  openUserChatHistory(btn.dataset.historyUser,btn.dataset.historyName||'Kullanıcı');
+});
+$('#chatHistorySearch')?.addEventListener('input',renderChatHistory);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('#chatHistoryModal').hidden)closeChatHistory();
+});
+
 /* ---------- canlı sohbet yoğunluğu / spam sayacı ---------- */
 // 30 dakikalık kayan veri penceresi; tüm zaman filtreleri aynı zaman damgalarından hesaplanır.
 const spamEvents=[];
@@ -1280,7 +1414,7 @@ function renderSpamStats(now=Date.now()){
     if(e.at<cutoff)continue;
     total++;emojiTotal+=e.emoji;
     let item=grouped.get(e.key);
-    if(!item){item={name:e.name,count:0,emoji:0,last:e,repeats:0,textCounts:new Map()};grouped.set(e.key,item)}
+    if(!item){item={key:e.key,name:e.name,count:0,emoji:0,last:e,repeats:0,textCounts:new Map()};grouped.set(e.key,item)}
     item.count++;item.emoji+=e.emoji;
     if(e.at>=item.last.at)item.last=e;
     if(e.normalized){
@@ -1311,7 +1445,7 @@ function renderSpamStats(now=Date.now()){
     const rate=item.rate>=10?'<span class="spam-badge">Yoğun</span>':'';
     const repeat=item.repeats>=3?'<span class="spam-badge">Tekrar</span>':'';
     return '<tr>'+
-      '<td><div class="spam-user">'+esc(item.name)+rate+repeat+'</div><div class="spam-bar"><i style="width:'+(item.count/max*100).toFixed(1)+'%"></i></div></td>'+
+      '<td><div class="spam-user"><button class="spam-user-link" type="button" data-history-user="'+esc(item.key)+'" data-history-name="'+esc(item.name)+'" title="'+esc(item.name)+' adlı kullanıcının mesaj geçmişini aç">'+esc(item.name)+'</button>'+rate+repeat+'</div><div class="spam-bar"><i style="width:'+(item.count/max*100).toFixed(1)+'%"></i></div></td>'+
       '<td>'+item.count.toLocaleString('tr-TR')+'</td>'+
       '<td>'+item.repeats.toLocaleString('tr-TR')+'</td>'+
       '<td>'+item.emoji.toLocaleString('tr-TR')+'</td>'+
@@ -1422,6 +1556,7 @@ function handleChat(m){
   // m: {platform, login, name, text, roles:[], months, broadcaster}
   const key=m.platform+':'+m.login.toLowerCase();
   const hit=keywordHit(m.text);
+  archiveChatMessage(m,hit);
   addFeed(m,hit);
   trackSpamMessage(m);
 
@@ -2055,6 +2190,8 @@ function renderFeed(m,hit){
   if(!$('#paneC').hidden)el.scrollTop=el.scrollHeight;
 }
 function addFeed(m,hit){renderFeed(m,hit)}
+
+window.addEventListener('beforeunload',persistChatHistory);
 
 /* ---------- CSV ---------- */
 function download(name,rows){
